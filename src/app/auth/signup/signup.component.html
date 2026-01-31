@@ -1,0 +1,81 @@
+<div style="width: 380px; display: flex; flex-direction: column; padding: 20px; background-color: #333; border-radius: 12px;">
+  <h1 style="color: white; font-size: 24px; margin-bottom: 20px; font-weight: bold;">SIGN UP</h1>
+
+  <!-- Name input -->
+  <input
+    type="text"
+    placeholder="Name"
+    [(ngModel)]="name"
+    style="width: 90%; height: 45px; font-size: 16px; padding: 10px 12px; margin-bottom: 5px; border-radius: 10px; border: none; outline: none;"
+  />
+  <!-- Name error -->
+  <span *ngIf="name && !isNameValid()" style="color: red; font-size: 14px; margin-bottom: 10px;">
+    Name cannot be empty
+  </span>
+
+  <!-- Phone input -->
+  <input
+    type="text"
+    placeholder="Phone Number"
+    [(ngModel)]="phone"
+    style="width: 90%; height: 45px; font-size: 16px; padding: 10px 12px; margin-bottom: 5px; border-radius: 10px; border: none; outline: none;"
+  />
+  <!-- Phone error -->
+  <span *ngIf="phone && !isPhoneValid()" style="color: red; font-size: 14px; margin-bottom: 10px;">
+    Phone must be 10 digits
+  </span>
+
+  <!-- Get OTP button (blue normally, grey if disabled) -->
+  <button
+    (click)="getOtp()"
+    [disabled]="!isNameValid() || !isPhoneValid()"
+    [ngStyle]="{
+      'width': '96%',
+      'height': '45px',
+      'font-size': '16px',
+      'font-weight': 'bold',
+      'border-radius': '10px',
+      'border': 'none',
+      'cursor': (!isNameValid() || !isPhoneValid()) ? 'not-allowed' : 'pointer',
+      'background-color': (!isNameValid() || !isPhoneValid()) ? '#888' : '#007BFF',
+      'color': 'white',
+      'margin-bottom': '15px'
+    }"
+  >
+    Get OTP
+  </button>
+
+  <!-- OTP input -->
+  <input
+    *ngIf="otpSent"
+    type="text"
+    placeholder="OTP"
+    [(ngModel)]="otp"
+    style="width: 90%; height: 45px; font-size: 16px; padding: 10px 12px; margin-bottom: 5px; border-radius: 10px; border: none; outline: none;"
+  />
+  <!-- OTP error -->
+  <span *ngIf="otpSent && !otp" style="color: red; font-size: 14px; margin-bottom: 10px;">
+    Please enter OTP
+  </span>
+
+  <!-- Signup button (green normally, grey if disabled) -->
+  <button
+    *ngIf="otpSent"
+    (click)="signup()"
+    [disabled]="!otp"
+    [ngStyle]="{
+      'width': '96%',
+      'height': '45px',
+      'font-size': '16px',
+      'font-weight': 'bold',
+      'border-radius': '10px',
+      'border': 'none',
+      'cursor': !otp ? 'not-allowed' : 'pointer',
+      'background-color': !otp ? '#888' : '#28a745',
+      'color': 'white',
+      'margin-bottom': '15px'
+    }"
+  >
+    Signup
+  </button>
+</div>

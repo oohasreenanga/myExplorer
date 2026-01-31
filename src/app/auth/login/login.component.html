@@ -1,0 +1,71 @@
+<div style="width: 380px; display: flex; flex-direction: column; padding: 20px; background-color: #333; border-radius: 12px;">
+  <h1 style="color: white; font-size: 24px; margin-bottom: 20px; font-weight: bold;">LOGIN</h1>
+
+  <!-- Phone input -->
+  <input
+    type="text"
+    placeholder="Phone Number"
+    [(ngModel)]="phone"
+    style="width: 90%; height: 45px; font-size: 16px; padding: 10px 12px; margin-bottom: 5px; border-radius: 10px; border: none; outline: none;"
+  />
+  <!-- Phone error -->
+  <span *ngIf="phone && !isPhoneValid()" style="color: red; font-size: 14px; margin-bottom: 10px;">
+    Phone must be 10 digits
+  </span>
+
+  <!-- Get OTP button -->
+  <button
+    (click)="getOtp()"
+    [disabled]="!isPhoneValid()"
+    [ngStyle]="{
+      'width': '96%',
+      'height': '45px',
+      'font-size': '16px',
+      'font-weight': 'bold',
+      'border-radius': '10px',
+      'border': 'none',
+      'cursor': !isPhoneValid() ? 'not-allowed' : 'pointer',
+      'background-color': !isPhoneValid() ? '#888' : '#007BFF',
+      'color': 'white',
+      'margin-bottom': '15px'
+    }"
+  >
+    Get OTP
+  </button>
+
+  <!-- OTP input -->
+  <input
+    *ngIf="otpSent"
+    type="text"
+    placeholder="OTP"
+    [(ngModel)]="otp"
+    style="width: 90%; height: 45px; font-size: 16px; padding: 10px 12px; margin-bottom: 5px; border-radius: 10px; border: none; outline: none;"
+  />
+  <span *ngIf="otpSent && !otp" style="color: red; font-size: 14px; margin-bottom: 10px;">
+    Please enter OTP
+  </span>
+
+  <!-- Login button -->
+  <button
+    *ngIf="otpSent"
+    (click)="login()"
+    [disabled]="!otp"
+    [ngStyle]="{
+      'width': '96%',
+      'height': '45px',
+      'font-size': '16px',
+      'font-weight': 'bold',
+      'border-radius': '10px',
+      'border': 'none',
+      'cursor': !otp ? 'not-allowed' : 'pointer',
+      'background-color': !otp ? '#888' : '#28a745',
+      'color': 'white',
+      'margin-bottom': '15px'
+    }"
+  >
+    Login
+  </button>
+
+  <!-- Welcome message -->
+  <h3 *ngIf="userName" style="margin-top: 20px; color: #fff;">Welcome {{ userName }}</h3>
+</div>
